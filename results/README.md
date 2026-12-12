@@ -1,14 +1,14 @@
 # Experiment results
 
-Test-set performance (season 2026/27, GW 1–10, 6,596 player-matches) of four
+Test-set performance (season 2026/27, GW 1–12, 7,945 player-matches) of four
 base models and four meta-models. Every model is trained twice: with plain **MSE** and with **FPLLoss**,
 a weighted MSE that gives more weight to expensive players and players with more expected minutes.
 
 ## Key findings
 
-- **Best model:** context Ridge meta-model (MSE training) with test MSE **4.313**, 1.9% lower than the best base model, Conv1D (FPLLoss training), with 4.398.
+- **Best model:** context Ridge meta-model (MSE training) with test MSE **4.359**, 2.0% lower than the best base model, Conv1D (MSE training), with 4.448.
 - **Meta-models help:** the context Ridge beats every base model on MSE (MSE and FPLLoss training).
-- **FPLLoss on premium players:** lower premium-tier MSE than plain MSE training for 4 of 4 base models.
+- **FPLLoss on premium players:** lower premium-tier MSE than plain MSE training for 3 of 4 base models.
 
 ## Test results
 
@@ -19,27 +19,27 @@ Price tiers: **budget** < £4.5m ≤ **mid** < £6.925m ≤ **premium**.
 
 | Model | MSE | MAE | R² | MSE budget | MSE mid | MSE premium |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| GLM | 4.660 | 1.231 | 0.260 | 4.247 | 4.366 | 12.953 |
-| XGBoost | 4.452 | **1.154** | 0.293 | 3.828 | 4.256 | 12.458 |
-| MLP | 4.460 | 1.191 | 0.291 | 3.725 | 4.269 | 13.131 |
-| Conv1D | 4.470 | 1.237 | 0.290 | 3.743 | 4.289 | 12.922 |
-| Meta: NNLS | 4.325 | 1.198 | 0.313 | 3.592 | 4.162 | 12.485 |
-| Meta: context Ridge | **4.313** | 1.192 | **0.315** | **3.575** | **4.153** | **12.432** |
-| Meta: mean ensemble | 4.388 | 1.182 | 0.303 | 3.679 | 4.213 | 12.603 |
-| Meta: best single model (XGBoost) | 4.452 | **1.154** | 0.293 | 3.828 | 4.256 | 12.458 |
+| GLM | 4.590 | 1.182 | 0.275 | 3.699 | 4.507 | 12.291 |
+| XGBoost | 4.485 | **1.158** | 0.292 | 3.514 | 4.457 | **11.752** |
+| MLP | 4.511 | 1.195 | 0.288 | 3.429 | 4.505 | 12.128 |
+| Conv1D | 4.448 | 1.201 | 0.298 | 3.410 | 4.429 | 11.993 |
+| Meta: NNLS | 4.369 | 1.196 | 0.310 | 3.300 | 4.363 | 11.892 |
+| Meta: context Ridge | **4.359** | 1.191 | **0.312** | **3.292** | **4.359** | 11.764 |
+| Meta: mean ensemble | 4.422 | 1.166 | 0.302 | 3.355 | 4.418 | 11.894 |
+| Meta: best single model (XGBoost) | 4.485 | **1.158** | 0.292 | 3.514 | 4.457 | **11.752** |
 
 ### Trained with FPLLoss
 
 | Model | MSE | MAE | R² | MSE budget | MSE mid | MSE premium |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| GLM | 4.671 | 1.245 | 0.258 | 4.236 | 4.391 | 12.858 |
-| XGBoost | 4.440 | 1.192 | 0.295 | 3.841 | 4.261 | **11.947** |
-| MLP | 4.519 | 1.200 | 0.282 | 3.859 | 4.328 | 12.691 |
-| Conv1D | 4.398 | 1.195 | 0.301 | 3.657 | 4.224 | 12.814 |
-| Meta: NNLS | 4.331 | 1.234 | 0.312 | **3.609** | 4.182 | 12.143 |
-| Meta: context Ridge | **4.313** | **1.186** | **0.315** | 3.616 | **4.160** | 12.038 |
-| Meta: mean ensemble | 4.401 | 1.190 | 0.301 | 3.723 | 4.231 | 12.291 |
-| Meta: best single model (XGBoost) | 4.440 | 1.192 | 0.295 | 3.841 | 4.261 | **11.947** |
+| GLM | 4.777 | 1.251 | 0.246 | 4.285 | 4.560 | 12.170 |
+| XGBoost | 4.537 | 1.208 | 0.284 | 3.655 | 4.480 | 11.724 |
+| MLP | 4.554 | 1.197 | 0.281 | 3.533 | 4.553 | **11.648** |
+| Conv1D | 4.459 | 1.200 | 0.296 | **3.285** | 4.482 | 12.196 |
+| Meta: NNLS | 4.395 | 1.224 | 0.306 | 3.309 | 4.400 | 11.853 |
+| Meta: context Ridge | **4.378** | 1.204 | **0.309** | 3.332 | **4.375** | 11.697 |
+| Meta: mean ensemble | 4.484 | **1.187** | 0.292 | 3.485 | 4.465 | 11.771 |
+| Meta: best single model (XGBoost) | 4.537 | 1.208 | 0.284 | 3.655 | 4.480 | 11.724 |
 
 MAE per price tier and validation-set metrics are in `metrics_test.csv` and `metrics_valid.csv`.
 
@@ -59,7 +59,7 @@ MAE per price tier and validation-set metrics are in `metrics_test.csv` and `met
 | :--- | :--- | ---: | ---: | ---: | ---: |
 | `train` | 2022/23 – 2024/25 | 80,618 | 29,611 | 47,376 | 3,631 |
 | `valid` | 2025/26 | 29,338 | 10,748 | 17,154 | 1,436 |
-| `test` | 2026/27 (GW 1–10) | 6,596 | 1,763 | 4,583 | 250 |
+| `test` | 2026/27 (GW 1–12) | 7,945 | 2,096 | 5,547 | 302 |
 
 - Price tiers are the 50% and 95.5% quantiles of player price in the training set.
 - Neural networks train on 74,533 rows; the last gameweeks of 2024/25 (GW ≥ 31,
@@ -94,10 +94,9 @@ between gameweeks). Search spaces: `GLM_PARAM_GRID` and `XGB_PARAM_GRID` in `scr
 
 | Parameter | MSE | FPLLoss |
 | :--- | ---: | ---: |
-| `alpha` | 0.0032 | 0.0057 |
-| `family` | `normal` | `poisson` |
-| `l1_ratio` | 0.9235 | 0.3534 |
-| `link` | `log` | `log` |
+| `alpha` | 0.001842 | 0.001842 |
+| `family` | `normal` | `normal` |
+| `l1_ratio` | 0.2962 | 0.2962 |
 
 </details>
 
@@ -106,15 +105,15 @@ between gameweeks). Search spaces: `GLM_PARAM_GRID` and `XGB_PARAM_GRID` in `scr
 
 | Parameter | MSE | FPLLoss |
 | :--- | ---: | ---: |
-| `colsample_bytree` | 0.6658 | 0.6071 |
-| `gamma` | 0.6578 | 0.0526 |
-| `learning_rate` | 0.038 | 0.018 |
-| `max_depth` | 3 | 6 |
-| `min_child_weight` | 9 | 9 |
-| `n_estimators` | 159 | 192 |
-| `reg_alpha` | 1.94 | 1.735 |
-| `reg_lambda` | 1.915 | 2.416 |
-| `subsample` | 0.92 | 0.7996 |
+| `colsample_bytree` | 0.6658 | 0.629 |
+| `gamma` | 0.6578 | 4.857 |
+| `learning_rate` | 0.03804 | 0.01752 |
+| `max_depth` | 3 | 3 |
+| `min_child_weight` | 9 | 2 |
+| `n_estimators` | 159 | 220 |
+| `reg_alpha` | 1.94 | 1.146 |
+| `reg_lambda` | 1.915 | 2.736 |
+| `subsample` | 0.92 | 0.8802 |
 
 </details>
 
@@ -132,7 +131,7 @@ between gameweeks). Search spaces: `GLM_PARAM_GRID` and `XGB_PARAM_GRID` in `scr
 | weight decay | 0.005 | 0.005 |
 | batch size | 128 | 128 |
 | epochs trained (MSE) | 13 | 15 |
-| epochs trained (FPLLoss) | 17 | 15 |
+| epochs trained (FPLLoss) | 14 | 13 |
 
 </details>
 
