@@ -1,0 +1,193 @@
+zmienna,nazwa_polska,waznosc
+num__minutes_ema_3,"minuty, średnia ruchoma z 3 kolejek",0.08904245634610841
+num__xp_ema_3,"oczekiwane punkty, średnia ruchoma z 3 kolejek",0.07597455868705573
+num__total_points_ema_3,"punkty, średnia ruchoma z 3 kolejek",0.05849156991256638
+num__ict_index_ema_3,"indeks ICT, średnia ruchoma z 3 kolejek",0.048379109160347496
+num__transfers_in_ema_3,"transfery do, średnia ruchoma z 3 kolejek",0.0333384068393421
+num__selected_ema_3,"popularność zawodnika, średnia ruchoma z 3 kolejek",0.02293501856805749
+num__value_lagged_3,cena sprzed 3 kolejek,0.022421036172207774
+num__value_ema_3,"cena, średnia ruchoma z 3 kolejek",0.021453969571499414
+num__clean_sheets_ema_3,"czyste konto, średnia ruchoma z 3 kolejek",0.019391254110443196
+num__goals_conceded_lagged_1,stracone gole w poprzedniej kolejce,0.019149660781620247
+num__threat_ema_3,"zagrożenie, średnia ruchoma z 3 kolejek",0.017065026408833908
+num__goals_conceded_ema_3,"stracone gole, średnia ruchoma z 3 kolejek",0.01522698395272395
+num__prob_win,prawdopodobieństwo wygranej drużyny,0.014559648209300858
+num__transfers_out_ema_3,"transfery z, średnia ruchoma z 3 kolejek",0.014273582007576089
+col__position_GK,pozycja: bramkarz,0.01324085157192318
+num__transfers_out_std_3,,0.013157482614010391
+num__minutes_std_3,,0.011918821451362645
+num__xa_lagged_1,,0.011763173329060442
+num__minutes_std_5,,0.011233647474171332
+num__transfers_balance_lagged_3,,0.011070691430293116
+num__xg_involvements_per_90_lagged_1,oczekiwany udział w golach na 90 min (poprzednia kolejka),0.010729018885161909
+num__xg_involvements_per_90_lagged_3,,0.009257202370496228
+num__creativity_std_3,"kreatywność, odch. std. z 3 kolejek",0.009149168397318302
+num__transfers_in_std_5,,0.008435418581827009
+num__transfers_out_std_5,,0.008422717592995534
+num__xg_conceded_per_90_lagged_1,oczekiwane stracone gole na 90 min (poprzednia kolejka),0.007645550880594779
+num__ict_index_std_3,"indeks ICT, odch. std. z 3 kolejek",0.007244455455838942
+num__transfers_trend_std_3,,0.007218193804259455
+num__prob_draw,,0.007184953541676823
+num__transfers_balance_std_5,,0.006997444794770953
+num__xa_per_90_lagged_3,,0.0066920428627781844
+num__creativity_ema_3,,0.006667002780102686
+num__transfers_in_lagged_5,,0.006636616773580052
+num__xg_per_90_ema_3,,0.006601716092424747
+num__saves_std_3,,0.00657193255092911
+num__xg_involvements_per_90_ema_3,,0.006413701940450201
+num__xg_lagged_5,,0.006375428425743308
+num__value_lagged_5,,0.006353439492186111
+num__xg_ema_3,,0.006276531954355708
+num__creativity_std_5,,0.006186449220468903
+num__transfers_trend_std_5,,0.006082494538682045
+num__transfers_in_lagged_3,,0.0060311865648583094
+num__minutes_lagged_5,,0.005976166740914285
+num__xg_per_90_lagged_1,,0.0059688227684966105
+col__was_home_True,,0.005824882850309359
+num__transfers_balance_std_3,,0.005807302865358809
+num__xp_lagged_3,,0.005670753023069434
+num__transfers_in_std_3,,0.00565862746113371
+num__saves_ema_3,,0.005647982756847769
+num__bonus_std_5,,0.0055609172010938545
+num__transfers_trend_lagged_3,,0.005463795887015371
+num__value_std_5,,0.005333238457224076
+num__prob_over_2.5,,0.005311671041200152
+num__goals_scored_ema_3,,0.005296239201112829
+num__xa_lagged_5,,0.005207350997998765
+num__team_h_score_ema_3,,0.005200547094920595
+num__team_a_score_lagged_3,,0.005190440726760616
+num__threat_lagged_5,,0.005112642317169928
+num__transfers_out_lagged_5,,0.005076597021791873
+num__creativity_lagged_3,,0.00486604728070917
+num__total_points_std_3,,0.004796211947413149
+num__xa_lagged_3,,0.0047884059002653336
+num__xg_conceded_lagged_5,,0.004741370297821181
+num__xa_ema_3,,0.004729343182414609
+num__ict_index_lagged_5,,0.004678398836791863
+num__saves_std_5,,0.004660103727934125
+num__xa_per_90_lagged_1,,0.0046542853300756025
+num__xp_lagged_5,,0.0046401800916328765
+num__xg_conceded_per_90_lagged_3,,0.004635691761846034
+num__xg_per_90_lagged_3,,0.004611826797951613
+num__ict_index_std_5,,0.004600336632100171
+num__xg_lagged_1,,0.004584732163944123
+num__clean_sheets_lagged_5,,0.004544106678461532
+num__clean_sheets_std_5,,0.004480080383670909
+num__team_a_score_std_3,,0.00439937156190148
+num__xg_per_90_lagged_5,,0.004347298200977857
+num__xg_lagged_3,,0.004317040452257288
+num__assists_ema_3,,0.004232474190430091
+num__selected_std_3,,0.003981572464961631
+num__xg_conceded_lagged_3,,0.003937565826502452
+num__team_h_score_std_5,,0.0038658087060317115
+num__xg_conceded_per_90_std_5,,0.0038434131605777
+num__transfers_balance_lagged_1,,0.00383162384206901
+num__total_points_std_5,,0.003759135305483794
+num__red_cards_lagged_1,,0.0036872433409995318
+num__transfers_balance_lagged_5,,0.003667986645269019
+num__xa_per_90_lagged_5,,0.0036581770032673307
+num__xa_per_90_ema_3,,0.003618628190036665
+num__red_cards_ema_3,,0.003547342503649189
+num__threat_lagged_3,,0.0034498620677249248
+num__threat_std_3,,0.0033709745067448125
+num__xg_conceded_ema_3,,0.0033677597422681997
+num__xg_conceded_std_3,,0.003335548315243751
+num__transfers_trend_ema_3,,0.0033174462863745273
+num__total_points_lagged_3,,0.0032614260515743993
+num__team_a_score_ema_3,,0.0032414077818137895
+num__ict_index_lagged_3,,0.0032202324186929327
+num__influence_lagged_3,,0.0030842472573753494
+num__yellow_cards_lagged_1,,0.0029735472551280216
+num__transfers_out_lagged_3,,0.0028631578447473145
+num__xg_involvements_per_90_std_5,,0.0028132390415770217
+num__xg_involvements_lagged_3,,0.0027712989136232688
+num__transfers_balance_ema_3,,0.0027325962552435207
+num__team_h_score_lagged_5,,0.0026822023782415265
+num__xg_per_90_std_3,,0.002662386547822554
+num__yellow_cards_ema_3,,0.002618307981001406
+num__selected_std_5,,0.002599912865722329
+num__minutes_lagged_3,,0.002590977109988221
+num__xg_involvements_per_90_std_3,,0.0025594482224563808
+num__xp_std_3,,0.0023672221882548475
+num__xg_conceded_per_90_std_3,,0.0023140480634110732
+num__transfers_trend_lagged_1,,0.002301691810752987
+num__goals_conceded_std_5,,0.001961642073460605
+num__team_h_score_std_3,,0.0014846152567408893
+num__influence_std_3,,0.0014160753272457198
+col__position_MID,,0.001162863921411973
+num__xa_std_3,,0.0010928091632816086
+num__xg_conceded_std_5,,0.0008785677640163728
+num__xg_involvements_per_90_lagged_5,,0.00023108866819115365
+num__penalties_missed_lagged_1,,0.0
+num__bonus_lagged_1,,0.0
+num__xg_conceded_per_90_ema_3,,0.0
+num__goals_scored_lagged_1,,0.0
+col__position_FWD,,0.0
+num__bonus_ema_3,,0.0
+num__own_goals_ema_3,,0.0
+num__penalties_saved_ema_3,,0.0
+num__penalties_missed_ema_3,,0.0
+num__bonus_lagged_3,,0.0
+num__penalties_saved_lagged_1,,0.0
+num__team_h_score_lagged_1,,0.0
+num__team_a_score_lagged_1,,0.0
+num__assists_lagged_1,,0.0
+num__own_goals_lagged_1,,0.0
+num__clean_sheets_lagged_1,,0.0
+num__red_cards_lagged_5,,0.0
+num__transfers_trend_lagged_5,,0.0
+num__influence_lagged_5,,0.0
+num__goals_scored_lagged_5,,0.0
+num__starts_lagged_5,,0.0
+num__assists_lagged_5,,0.0
+num__yellow_cards_lagged_5,,0.0
+num__team_a_score_lagged_5,,0.0
+num__creativity_lagged_5,,0.0
+num__penalties_saved_lagged_3,,0.0
+num__penalties_missed_lagged_3,,0.0
+num__saves_lagged_3,,0.0
+num__goals_conceded_lagged_3,,0.0
+num__clean_sheets_lagged_3,,0.0
+num__own_goals_lagged_3,,0.0
+num__assists_lagged_3,,0.0
+num__goals_scored_lagged_3,,0.0
+num__red_cards_lagged_3,,0.0
+num__yellow_cards_lagged_3,,0.0
+num__total_points_lagged_5,,0.0
+num__team_h_score_lagged_3,,0.0
+num__bonus_lagged_5,,0.0
+num__own_goals_lagged_5,,0.0
+num__goals_conceded_lagged_5,,0.0
+num__saves_lagged_5,,0.0
+num__bonus_std_3,,0.0
+num__xg_conceded_per_90_lagged_5,,0.0
+num__penalties_saved_lagged_5,,0.0
+num__penalties_missed_lagged_5,,0.0
+num__penalties_saved_std_3,,0.0
+num__xg_std_3,,0.0
+num__red_cards_std_3,,0.0
+num__goals_conceded_std_3,,0.0
+num__goals_scored_std_3,,0.0
+num__assists_std_3,,0.0
+num__value_std_3,,0.0
+num__starts_std_3,,0.0
+num__own_goals_std_3,,0.0
+num__penalties_missed_std_3,,0.0
+num__yellow_cards_std_3,,0.0
+num__clean_sheets_std_3,,0.0
+num__xa_per_90_std_3,,0.0
+num__assists_std_5,,0.0
+num__own_goals_std_5,,0.0
+num__starts_std_5,,0.0
+num__xp_std_5,,0.0
+num__threat_std_5,,0.0
+num__goals_scored_std_5,,0.0
+num__penalties_missed_std_5,,0.0
+num__red_cards_std_5,,0.0
+num__yellow_cards_std_5,,0.0
+num__penalties_saved_std_5,,0.0
+num__team_a_score_std_5,,0.0
+num__xa_std_5,,0.0
+num__xg_std_5,,0.0
+num__xa_per_90_std_5,,0.0
+num__xg_per_90_std_5,,0.0
