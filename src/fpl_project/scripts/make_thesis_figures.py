@@ -260,6 +260,38 @@ def fig_waznosc(variant: str, suffix: str, feature_names: np.ndarray) -> list:
     return save(fig, suffix) + [OUT_DIR / f"{suffix}.csv"]
 
 
+# ------------------------------------------------------------------ wykres 5
+def fig_wagi() -> list:
+    w = pd.read_csv(config.META_WEIGHTS_PATH)
+    w = w[(w["meta_model"] == "meta_nnls") & (w["feature"] != "intercept")]
+    models = ["glm", "xgboost", "mlp", "conv1d"]
+    labels = ["uogólniony\nmodel liniowy", "XGBoost", "perceptron\nwielowarstwowy", "sieć\nkonwolucyjna"]
+    variants = [("mse", "MSE", "#0072B2", ""), ("fplloss", "MSE z wagami", "#9CCBE8", "//")]
+    x = np.arange(len(models))
+    bw = 0.38
+    fig, ax = plt.subplots(figsize=(WIDTH_IN, 4.2))
+    print("\n[Wykres 5] Wagi metamodelu")
+    for k, (var, lab, color, hatch) in enumerate(variants):
+        vals = [float(w[(w["variant"] == var) & (w["feature"] == m)]["weight"].iloc[0]) for m in models]
+        bars = ax.bar(x + (k - 0.5) * bw, vals, bw, label=lab, color=color, edgecolor="black",
+                      linewidth=0.6, hatch=hatch)
+        for b, v in zip(bars, vals):
+            ax.annotate(pl(v, 3), (b.get_x() + b.get_width() / 2, v), textcoords="offset points",
+                        xytext=(0, 3), ha="center", fontsize=9)
+        print(f"  {lab}: " + ", ".join(f"{m}={v:.3f}" for m, v in zip(models, vals)))
+    ax.set_xticks(x)
+    ax.set_xticklabels(labels)
+    ax.set_ylabel("waga w metamodelu")
+    ax.set_ylim(0, 0.7)
+    ax.grid(axis="x", visible=False)
+    pl_axis(ax, "y")
+    ax.set_title("Wagi metamodelu wyznaczone na zbiorze walidacyjnym\n"
+                 "(regresja liniowa z nieujemnymi wagami, uczona na prognozach modeli bazowych)", fontsize=10)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.17), ncol=2, frameon=False)
+    fig.tight_layout()
+    return save(fig, "wagi_metamodelu")
+
+
 def main() -> None:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
@@ -272,6 +304,7 @@ def main() -> None:
     names = joblib.load(config.TRAINED_MODELS_DIR / "preprocessing.joblib")["tabular_preprocessor"].get_feature_names_out()
     files += fig_waznosc("mse", "waznosc_xgb", names)
     files += fig_waznosc("fplloss", "waznosc_xgb_wagi", names)
+    files += fig_wagi()
     print("\nWygenerowane pliki:")
     for p in files:
         print(" ", p)
