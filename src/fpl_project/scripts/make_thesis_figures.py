@@ -1,4 +1,4 @@
-﻿"""Wykresy do pracy inżynierskiej (LaTeX). Tylko wczytuje gotowe wyniki - niczego nie trenuje.
+"""Wykresy do pracy inżynierskiej (LaTeX). Tylko wczytuje gotowe wyniki - niczego nie trenuje.
 
 Źródła: MLflow (krzywe uczenia), results/preds_test.parquet, trained_models/xgboost_*.joblib.
 Wyjście: results/figures/*.pdf, *.png (300 dpi), waznosc_xgb*.csv.
@@ -210,10 +210,12 @@ def fig_kalibracja(df: pd.DataFrame) -> list:
     lim = max(mp.max(), my.max()) * 1.1
     ax.plot([0, lim], [0, lim], "k--", lw=1, label="kalibracja idealna")
     ax.errorbar(mp, my, yerr=1.96 * se, fmt="o-", color=STYLE["NNLS"]["color"], capsize=3, ms=5,
-                lw=1, label="NNLS (średnia w przedziale ±1,96·SE)")
+                lw=1, label="metamodel (średnia w przedziale ±1,96·SE)")
     offsets = [(-4, 22), (22, -8), (6, -22), (6, -22), (6, -22), (6, -22), (6, -22)]
     for (x, yy, k, lab), off in zip(zip(mp, my, n, labels), offsets):
         ax.annotate(f"{lab}\nn = {k}", (x, yy), textcoords="offset points", xytext=off, fontsize=7)
+    ax.set_title("Kalibracja metamodelu na zbiorze testowym\n"
+                 "(regresja liniowa z nieujemnymi wagami, uczona na prognozach modeli bazowych)", fontsize=10)
     ax.set_xlabel("Średnia prognoza")
     ax.set_ylabel("Średnia liczba punktów")
     pl_axis(ax)
