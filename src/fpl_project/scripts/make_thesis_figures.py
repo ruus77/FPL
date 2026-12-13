@@ -260,7 +260,7 @@ def _waznosc_pionowy(tab: pd.DataFrame, suffix: str) -> list:
     ax.set_xticks(x)
     ax.set_xticklabels([NAZWY_KROTKIE[n] for n in top["zmienna"]], rotation=40, ha="right",
                        rotation_mode="anchor", fontsize=7)
-    ax.set_ylabel("ważność zmiennej\n(gain)", fontsize=8)
+    ax.set_ylabel("ważność zmiennej", fontsize=8)
     ax.tick_params(axis="y", labelsize=8)
     ax.set_ylim(0, vals.max() * 1.15)
     pl_axis(ax, "y")
