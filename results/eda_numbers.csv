@@ -1,0 +1,61 @@
+wielkosc,wartosc
+liczba_wierszy,117901.0
+liczba_wierszy_sezon_22/23,24957.0
+liczba_wierszy_sezon_23/24,28742.0
+liczba_wierszy_sezon_24/25,26919.0
+liczba_wierszy_sezon_25/26,29338.0
+liczba_wierszy_sezon_26/27,7945.0
+punkty_srednia,1.1599731978524355
+punkty_wariancja,5.467241268153565
+punkty_skosnosc,3.096358761415411
+punkty_kurtoza_nadwyzkowa,11.62931620720597
+punkty_skosnosc_bez_obciecia,3.07446193572993
+punkty_kurtoza_nadwyzkowa_bez_obciecia,11.531178453184584
+punkty_mediana,0.0
+spearman_minuty,0.9148565693481328
+spearman_indeks ICT,0.9081889936284868
+spearman_wskaźnik bonusowy BPS,0.9069891426563036
+spearman_wpływ,0.8872704260958011
+spearman_kreatywność,0.8306035342554163
+spearman_oczekiwane stracone gole,0.8081198416237353
+spearman_oczekiwane stracone gole na 90 min,0.781204750541428
+spearman_występy w pierwszym składzie,0.753946612668107
+spearman_oczekiwany udział w golach,0.7439073989910238
+spearman_oczekiwany udział w golach na 90 min,0.7346933483405944
+punkty_srednia_u_siebie,1.220634651281181
+punkty_srednia_na_wyjezdzie,1.0993539197232538
+cena_kwantyl_0_5_caly_zbior,4.5
+cena_kwantyl_0_955_caly_zbior,7.0
+cena_kwantyl_0_5_zbior_treningowy,4.5
+cena_kwantyl_0_955_zbior_treningowy,7.0
+klasa_budget_liczba_obserwacji,39713.0
+klasa_budget_srednia_ranga,47126.278838163824
+klasa_budget_mediana_rangi,36422.0
+klasa_budget_odch_std_rangi,22794.771694262745
+klasa_budget_srednia_punktow,0.49610958628157026
+klasa_mid_liczba_obserwacji,72752.0
+klasa_mid_srednia_ranga,63566.80791593358
+klasa_mid_mediana_rangi,36422.0
+klasa_mid_odch_std_rangi,30495.27745271097
+klasa_mid_srednia_punktow,1.3653920167143172
+klasa_premium_liczba_obserwacji,5436.0
+klasa_premium_srednia_ranga,83562.09161147903
+klasa_premium_mediana_rangi,96807.5
+klasa_premium_odch_std_rangi,30464.665195129117
+klasa_premium_srednia_punktow,3.2606696100073584
+kruskal_H,11815.5776440274
+kruskal_df,2.0
+kruskal_N,117901.0
+kruskal_p,0.0
+kruskal_epsilon2,0.10021694354560984
+dunn_budget_mid_z,-88.83848118539005
+dunn_budget_mid_p_bonferroni,0.0
+dunn_budget_premium_z,-84.94066932033687
+dunn_budget_premium_p_bonferroni,0.0
+dunn_mid_premium_z,-47.94296880186611
+dunn_mid_premium_p_bonferroni,0.0
+cechy_kolumny_przed_usunieciem_skorelowanych,262.0
+cechy_usuniete_skorelowane_prog_0_9,70.0
+cechy_zmienne_numeryczne_po_usunieciu_bez_celu,192.0
+cechy_zmienne_numeryczne_po_usunieciu_bez_celu_i_identyfikatorow,188.0
+haaland_2526_liczba_meczow,36.0
