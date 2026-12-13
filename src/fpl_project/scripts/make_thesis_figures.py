@@ -1,4 +1,4 @@
-"""Wykresy do pracy inżynierskiej (LaTeX). Tylko wczytuje gotowe wyniki - niczego nie trenuje.
+﻿"""Wykresy do pracy inżynierskiej (LaTeX). Tylko wczytuje gotowe wyniki - niczego nie trenuje.
 
 Źródła: MLflow (krzywe uczenia), results/preds_test.parquet, trained_models/xgboost_*.joblib.
 Wyjście: results/figures/*.pdf, *.png (300 dpi), waznosc_xgb*.csv.
@@ -228,7 +228,55 @@ def fig_kalibracja(df: pd.DataFrame) -> list:
 
 
 # ------------------------------------------------------------------ wykres 4
-def fig_waznosc(variant: str, suffix: str, feature_names: np.ndarray) -> list:
+# Krótkie nazwy do wykresu pionowego (6,5 cm); objaśnienie skrótów w podpisie rysunku w pracy:
+# "śr. ruchoma 3" = średnia ruchoma z 3 kolejek, "odch. std. 3" = odchylenie standardowe z 3 kolejek.
+NAZWY_KROTKIE = {
+    "num__xp_ema_3": "oczekiwane punkty, śr. ruchoma 3",
+    "num__minutes_ema_3": "minuty, śr. ruchoma 3",
+    "num__total_points_ema_3": "punkty, śr. ruchoma 3",
+    "num__ict_index_std_3": "indeks ICT, odch. std. 3",
+    "num__creativity_std_3": "kreatywność, odch. std. 3",
+    "num__ict_index_ema_3": "indeks ICT, śr. ruchoma 3",
+    "num__transfers_in_ema_3": "transfery do, śr. ruchoma 3",
+    "num__threat_ema_3": "zagrożenie, śr. ruchoma 3",
+    "num__selected_ema_3": "popularność, śr. ruchoma 3",
+    "num__goals_conceded_lagged_1": "stracone gole, sprzed 1 kolejki",
+}  # DO SPRAWDZENIA dla zmiennych spoza listy powyżej
+
+
+def _waznosc_pionowy(tab: pd.DataFrame, suffix: str) -> list:
+    """Słupki pionowe, 10 zmiennych, 15 x 6,5 cm (PNG 768 px), bez bbox_inches='tight'."""
+    top = tab.head(10)
+    missing = [n for n in top["zmienna"] if n not in NAZWY_KROTKIE]
+    if missing:
+        raise KeyError(f"Brak krótkich nazw w NAZWY_KROTKIE: {missing}")
+    fig = plt.figure(figsize=(15 / 2.54, 768 / 300 + 1e-9), constrained_layout=True)
+    ax = fig.add_subplot()
+    x = np.arange(len(top))
+    vals = top["waznosc"].to_numpy()
+    ax.bar(x, vals, color="#0072B2", hatch="//", edgecolor="white", width=0.7, zorder=3)
+    for xi, v in zip(x, vals):
+        ax.annotate(pl(v, 3), (xi, v), textcoords="offset points", xytext=(0, 2), ha="center", fontsize=7)
+    ax.set_xticks(x)
+    ax.set_xticklabels([NAZWY_KROTKIE[n] for n in top["zmienna"]], rotation=40, ha="right",
+                       rotation_mode="anchor", fontsize=7)
+    ax.set_ylabel("ważność zmiennej\n(gain)", fontsize=8)
+    ax.tick_params(axis="y", labelsize=8)
+    ax.set_ylim(0, vals.max() * 1.15)
+    pl_axis(ax, "y")
+    ax.grid(axis="x", visible=False)
+    paths = []
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    for ext, kw in (("pdf", {}), ("png", {"dpi": 300})):
+        pth = OUT_DIR / f"{suffix}.{ext}"
+        fig.savefig(pth, **kw)
+        paths.append(pth)
+    plt.close(fig)
+    print(f"  suma ważności 10 pokazanych zmiennych: {vals.sum():.4f}; suma 5 największych: {vals[:5].sum():.4f}")
+    return paths
+
+
+def fig_waznosc(variant: str, suffix: str, feature_names: np.ndarray, pionowy: bool = False) -> list:
     model = joblib.load(config.TRAINED_MODELS_DIR / f"xgboost_{variant}.joblib")
     booster = model.get_booster()
     imp_type = "gain"
@@ -245,6 +293,8 @@ def fig_waznosc(variant: str, suffix: str, feature_names: np.ndarray) -> list:
                         "waznosc": imp}).sort_values("waznosc", ascending=False)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     tab.to_csv(OUT_DIR / f"{suffix}.csv", index=False, encoding="utf-8")
+    if pionowy:
+        return _waznosc_pionowy(tab, suffix) + [OUT_DIR / f"{suffix}.csv"]
     top = tab.head(15)
     missing = [n for n in top["zmienna"] if n not in POLSKIE_NAZWY]
     if missing:
@@ -302,7 +352,7 @@ def main() -> None:
     files += fig_mse_kolejki(df)
     files += fig_kalibracja(df)
     names = joblib.load(config.TRAINED_MODELS_DIR / "preprocessing.joblib")["tabular_preprocessor"].get_feature_names_out()
-    files += fig_waznosc("mse", "waznosc_xgb", names)
+    files += fig_waznosc("mse", "waznosc_xgb", names, pionowy=True)
     files += fig_waznosc("fplloss", "waznosc_xgb_wagi", names)
     files += fig_wagi()
     print("\nWygenerowane pliki:")
